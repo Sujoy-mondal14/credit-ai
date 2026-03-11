@@ -1,0 +1,123 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../src/generated/client"
+  binaryTargets = ["native", "darwin-arm64"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("credit_officer")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  companies Company[]
+}
+
+model Company {
+  id          String   @id @default(uuid())
+  name        String
+  cin         String?
+  industry    String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+
+  user            User             @relation(fields: [userId], references: [id])
+  documents       Document[]
+  financialData   FinancialData?
+  riskAssessment  RiskAssessment?
+  researchData    ResearchData?
+  camReports      CAMReport[]
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  filename    String
+  originalName String
+  fileType    String
+  fileSize    Int
+  category    String
+  status      String   @default("uploaded")
+  extractedText String?
+  companyId   String
+  createdAt   DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id])
+}
+
+model FinancialData {
+  id              String  @id @default(uuid())
+  companyId       String  @unique
+  revenue         Float?
+  netProfit       Float?
+  totalAssets     Float?
+  totalLiabilities Float?
+  currentAssets   Float?
+  currentLiabilities Float?
+  longTermDebt    Float?
+  shortTermDebt   Float?
+  equity          Float?
+  cashFlow        Float?
+  revenueGrowth   Float?
+  debtToEquity    Float?
+  currentRatio    Float?
+  interestCoverage Float?
+  directors       String?
+  shareholding    String?
+  litigationMentions String?
+  rawExtraction   String?
+  createdAt       DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id])
+}
+
+model RiskAssessment {
+  id              String  @id @default(uuid())
+  companyId       String  @unique
+  overallScore    Float
+  riskLevel       String
+  characterScore  Float
+  characterReason String
+  capacityScore   Float
+  capacityReason  String
+  capitalScore    Float
+  capitalReason   String
+  collateralScore Float
+  collateralReason String
+  conditionsScore Float
+  conditionsReason String
+  redFlags        String?
+  createdAt       DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id])
+}
+
+model ResearchData {
+  id              String  @id @default(uuid())
+  companyId       String  @unique
+  companyNews     String?
+  promoterBackground String?
+  sectorTrends    String?
+  legalCases      String?
+  createdAt       DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id])
+}
+
+model CAMReport {
+  id          String   @id @default(uuid())
+  companyId   String
+  filename    String
+  generatedAt DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id])
+}

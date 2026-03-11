@@ -1,0 +1,76 @@
+﻿node : node:events:496
+At line:1 char:1
++ node src/index.js 
+2>&1 | Out-File 
+-Encoding utf8 
+error_utf8.log
++ 
+~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (node:events:4   
+ 96:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+      throw er; // 
+Unhandled 'error' event
+      ^
+
+Error: listen 
+EADDRINUSE: address 
+already in use :::5001
+    at Server.setupList
+enHandle [as _listen2] 
+(node:net:1937:16)
+    at listenInCluster 
+(node:net:1994:12)
+    at Server.listen 
+(node:net:2099:7)
+    at Function.listen 
+(C:\Users\hp\OneDrive\D
+esktop\IIT_H2\IIT_H2\II
+T_Hydrabad2\creditintel
+-ai\backend\node_module
+s\express\lib\applicati
+on.js:635:24)
+    at 
+Object.<anonymous> (C:\
+Users\hp\OneDrive\Deskt
+op\IIT_H2\IIT_H2\IIT_Hy
+drabad2\creditintel-ai\
+backend\src\index.js:54
+:5)
+    at Module._compile 
+(node:internal/modules/
+cjs/loader:1554:14)
+    at Object..js (node
+:internal/modules/cjs/l
+oader:1706:10)
+    at Module.load (nod
+e:internal/modules/cjs/
+loader:1289:32)
+    at Function._load (
+node:internal/modules/c
+js/loader:1108:12)
+    at TracingChannel.t
+raceSync (node:diagnost
+ics_channel:322:14)
+Emitted 'error' event 
+on Server instance at:
+    at emitErrorNT 
+(node:net:1973:8)
+    at process.processT
+icksAndRejections (node
+:internal/process/task_
+queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 5001
+}
+
+Node.js v22.14.0
